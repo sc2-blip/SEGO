@@ -58,7 +58,7 @@ struct alignas( 64 ) uiDrawList_t
 	uiDrawCmd_t		cmds[UI_MAX_DRAWCMDS];		// 64 KB
 	char			textPool[UI_MAX_DRAWTEXT];	// 16 KB
 	int				numCmds;					// 4 bytes
-	int				textUsed;					// 4 bytes = 80 KB
+	int				textUsed;					// 4 bytes = 80 KB, the current bytes in the pool already being used
 };
 
 // UI Frames: the UI only knows the time the engine has given it.
