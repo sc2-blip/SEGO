@@ -15,20 +15,23 @@
 #define MAX_CMDS		64
 
 // System
-void	S_InitSignals( void );
-int		S_SignalCaught( void );
+void	            S_InitSignals( void );
+int		            S_SignalCaught( void );
+void               *S_LoadLibrary( const char *name );
+void               *S_GetProcAddress( void *lib, const char *symbol );
+void	            S_UnloadLibrary( void *lib );
 
 // Memory
-void    S_MemInit( void );
-void*	S_Malloc( size_t size );
-void	S_Free( void *ptr );
-void	S_MemInfo( void );
-void	S_MemShutdown ( void );
-void* 	S_ReAlloc( void *ptr, size_t size );
+void                S_MemInit( void );
+void               *S_Malloc( size_t size );
+void	            S_Free( void *ptr );
+void	            S_MemInfo( void );
+void	            S_MemShutdown ( void );
+void               *S_ReAlloc( void *ptr, size_t size );
 
 // Console
 [[noreturn]] void	Com_Error( const char *fmt, ... );
-const char			*S_ConsoleInput( void );
+const char		   *S_ConsoleInput( void );
 void				Com_Printf( const char *fmt, ... );
 void				Com_Frame ( void );
 void		        Con_Init( void );
@@ -40,44 +43,44 @@ void				Com_StartupArgs( int argc, char **argv );
 void				Com_Init( int argc, char **argv );
 
 // Commands
-void		Cmd_Init( void );
-void		Cmd_Create( const char *name, cmdFunction_t func);
-void		Cmd_Execute( const char *text );
-void		Cmd_TokenizeString( const char *text );
-int			Cmd_Argc( void );
-const char* Cmd_Argv( int index );
+void		        Cmd_Init( void );
+void		        Cmd_Create( const char *name, cmdFunction_t func);
+void		        Cmd_Execute( const char *text );
+void		        Cmd_TokenizeString( const char *text );
+int			        Cmd_Argc( void );
+const char         *Cmd_Argv( int index );
 
 // C-Var
-void		Cvar_Init( void );
-cvar_t		*Cvar_Create( const char *name, const char *value, int flags );
-cvar_t		*Cvar_Find( const char *name );
-void		Cvar_Set( const char *name, const char *value);
-const char	*Cvar_GetString( const char *name );
-float		Cvar_GetValue ( const char *name );
-int			Cvar_GetInteger( const char * name );
-bool		Cvar_Command( void );
+void		        Cvar_Init( void );
+cvar_t	           *Cvar_Create( const char *name, const char *value, int flags );
+cvar_t	           *Cvar_Find( const char *name );
+void		        Cvar_Set( const char *name, const char *value);
+const char         *Cvar_GetString( const char *name );
+float		        Cvar_GetValue ( const char *name );
+int			        Cvar_GetInteger( const char * name );
+bool		        Cvar_Command( void );
 
 // Filesystem
-void    FS_Init( void );
-void    FS_Shutdown( void );
-void    FS_AddSearchPath( const char *path );
-long    FS_ReadFile( const char *virtualPath, void **buffer );
-void    FS_FreeFile( void *buffer );
-int     FS_FileExists( const char *virtualPath );
+void                FS_Init( void );
+void                FS_Shutdown( void );
+void                FS_AddSearchPath( const char *path );
+long                FS_ReadFile( const char *virtualPath, void **buffer );
+void                FS_FreeFile( void *buffer );
+int                 FS_FileExists( const char *virtualPath );
 
 // util
-const char *Com_FormatDuration( float sec );
-void		S_strncpyz( char *dest, const char *src, size_t size );
-int			S_stricmp( const char *s1, const char *s2 );
-void		S_SystemInit( void );
-int			S_AnsiEnabled( void );
-void		S_InitConsoleAnsi( void );
+const char         *Com_FormatDuration( float sec );
+void		        S_strncpyz( char *dest, const char *src, size_t size );
+int			        S_stricmp( const char *s1, const char *s2 );
+void		        S_SystemInit( void );
+int			        S_AnsiEnabled( void );
+void		        S_InitConsoleAnsi( void );
 
 // Math helper functions
-int		Com_HexDigit( char c );
-bool	Com_ParseHexColor( const char *hex, byte_t *r, byte_t *g, byte_t *b );
+int		            Com_HexDigit( char c );
+bool	            Com_ParseHexColor( const char *hex, byte_t *r, byte_t *g, byte_t *b );
 
 // Audio
-void	Snd_Init( void );
-void	Snd_Shutdown( void );
-void	Snd_DecodeInit( void );
+void	            Snd_Init( void );
+void	            Snd_Shutdown( void );
+void	            Snd_DecodeInit( void );

@@ -17,6 +17,7 @@ add_executable(engine
 	"src/platform/S_Main.cpp"
 	"src/platform/S_System.cpp"
 	"src/platform/S_Memory.cpp"
+	"src/platform/S_Library.cpp"
 
 	"src/filesystem/FS_Main.cpp"
 
@@ -47,7 +48,7 @@ target_include_directories(engine PRIVATE
 	${CMAKE_SOURCE_DIR}/api
 )
 
-target_link_libraries(engine PRIVATE OpenAL::OpenAL)
+target_link_libraries(engine PRIVATE OpenAL::OpenAL ${CMAKE_DL_LIBS})
 
 add_library(ui SHARED 
 	"src/ui/UI_Main.cpp"
