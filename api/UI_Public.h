@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SG_Shared.h"
+#include "Keycodes.h"
 
 // UI Module & Interface - UI_Public.h
 //
