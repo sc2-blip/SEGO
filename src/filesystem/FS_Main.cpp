@@ -213,8 +213,8 @@ static void Cmd_ReadTest( void )
 	void *buf = NULL;
 	long size = FS_ReadFile( filepath, &buf );
 
-	if ( size > 0 )
-	{
+	if ( size >= 0 ) 
+	{ // size >= 0 : Empty files are still files
 		Com_Printf( FS_LOG "Read file: %s, size: %ld bytes\n", filepath, size );
 		FS_FreeFile( buf );
 	}
