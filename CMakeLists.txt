@@ -28,8 +28,6 @@ add_executable(engine
 	"src/extern/dr_wav.h" 
 	"src/extern/dr_mp3.h" 
 
-	"src/core/SG_Shared.h" 
-
 	"src/client/CL_Local.h"
 	"src/client/CL_Main.cpp"
 	"src/client/CL_Input.cpp"
@@ -51,6 +49,28 @@ target_include_directories(engine PRIVATE
 
 target_link_libraries(engine PRIVATE OpenAL::OpenAL)
 
+add_library(ui SHARED 
+	"src/ui/UI_Main.cpp"
+	"src/ui/UI_Draw.cpp"
+	"src/ui/UI_Local.h"
+
+	"api/UI_Public.h"
+	"api/Keycodes.h"
+	"api/SG_Shared.h"
+)
+
+target_include_directories(ui PRIVATE
+	${CMAKE_SOURCE_DIR}/api
+)
+
+set_target_properties(ui PROPERTIES
+	PREFIX ""
+	CXX_VISIBILITY_PRESET hidden
+	VISIBILITY_INLINES_HIDDEN ON
+)
+
+add_dependencies(engine ui)
+
 if(WIN32)
 	target_compile_definitions(engine PRIVATE
 		WIN32_LEAN_AND_MEAN
@@ -60,6 +80,8 @@ endif()
 
 if(MSVC)
 	target_compile_options(engine PRIVATE /W4)
+	target_compile_options(ui PRIVATE /W4)
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 	target_compile_options(engine PRIVATE -Wall -Wextra)
+	target_compile_options(ui PRIVATE -Wall -Wextra)
 endif()

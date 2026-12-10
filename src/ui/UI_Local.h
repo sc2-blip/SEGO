@@ -14,7 +14,7 @@ uiDrawList_t		*UI_Out( void );
 const uiFrame_t		*UI_Frame( void );
 
 // Keystrokes
-int					UI_ConsumeKey( int key )
+int					UI_ConsumeKey( int key );
 
 // File management
 long				UI_ReadFile( const char *path, void **buffer );
