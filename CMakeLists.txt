@@ -7,26 +7,41 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(engine
-	src/core/Com_Console.cpp
-	src/core/Cmd_System.cpp
-	src/core/CVar_System.cpp
-	src/core/Common.cpp
-	src/core/Shared.cpp
-	src/core/Math.cpp
+	"src/core/Com_Console.cpp"
+	"src/core/Cmd_System.cpp"
+	"src/core/CVar_System.cpp"
+	"src/core/Common.cpp"
+	"src/core/Shared.cpp"
+	"src/core/Math.cpp"
 
-	src/platform/S_Main.cpp
-	src/platform/S_System.cpp
-	src/platform/S_Memory.cpp
+	"src/platform/S_Main.cpp"
+	"src/platform/S_System.cpp"
+	"src/platform/S_Memory.cpp"
 
-	src/filesystem/FS_Main.cpp
+	"src/filesystem/FS_Main.cpp"
 
-	src/audio/Snd_Main.cpp
-	src/audio/Snd_Decode.cpp
- "src/core/SG_Shared.h" 
- "src/extern/dr_wav.h" 
- "src/extern/dr_mp3.h" 
- "src/audio/Snd_Cache.cpp" 
- "src/audio/Snd_Local.h"
+	"src/audio/Snd_Main.cpp"
+	"src/audio/Snd_Decode.cpp"
+	"src/audio/Snd_Cache.cpp"
+	"src/audio/Snd_Local.h"
+
+	"src/extern/dr_wav.h" 
+	"src/extern/dr_mp3.h" 
+
+	"src/core/SG_Shared.h" 
+
+	"src/client/CL_Local.h"
+	"src/client/CL_Main.cpp"
+	"src/client/CL_Input.cpp"
+	"src/client/CL_Keys.cpp"
+	"src/client/CL_Screen.cpp"
+	
+	"api/R_Public.h"
+	"src/rend/R_Local.h"
+	"src/rend/R_Main.cpp"
+	"src/rend/R_Texture.cpp"
+	"src/rend/R_Shader.cpp"
+	"src/rend/R_Draw.cpp"
 )
 
 target_include_directories(engine PRIVATE
