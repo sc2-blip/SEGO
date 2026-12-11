@@ -45,5 +45,4 @@ void		Snd_FreePcm( sndPcm_t *pcm );
 void		Snd_DecodeInit( void );
 void		Snd_CacheInit( void );
 void		Snd_CacheShutdown( void );
-int			Snd_RegisterSound( const char *name );
 sndBuffer_t	*Snd_GetBuffer( int handle );

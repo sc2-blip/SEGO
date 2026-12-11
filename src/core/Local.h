@@ -32,6 +32,10 @@ void	            S_MemInfo( void );
 void	            S_MemShutdown ( void );
 void               *S_ReAlloc( void *ptr, size_t size );
 
+// Client
+void                CL_InitUI( void );
+void                CL_ShutdownUI( void );
+
 // Console
 [[noreturn]] void	Com_Error( const char *fmt, ... );
 const char		   *S_ConsoleInput( void );
@@ -84,6 +88,7 @@ int		            Com_HexDigit( char c );
 bool	            Com_ParseHexColor( const char *hex, byte_t *r, byte_t *g, byte_t *b );
 
 // Audio
+int			        Snd_RegisterSound( const char *name );
 void	            Snd_Init( void );
 void	            Snd_Shutdown( void );
 void	            Snd_DecodeInit( void );

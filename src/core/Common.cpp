@@ -34,6 +34,8 @@ void Com_Init( int argc, char **argv )
 	Snd_Init();
 	Snd_DecodeInit();
 
+	CL_InitUI();
+
 	Com_StartupArgs( argc, argv );
 
 	Com_Printf( "^gSEGO initialized^7\n" );
@@ -41,6 +43,7 @@ void Com_Init( int argc, char **argv )
 
 void Com_Quit( void )
 {
+	CL_ShutdownUI();
 	Con_Shutdown();
 	Snd_Shutdown();
 	FS_Shutdown();

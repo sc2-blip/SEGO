@@ -34,6 +34,7 @@ add_executable(engine
 	"src/client/CL_Input.cpp"
 	"src/client/CL_Keys.cpp"
 	"src/client/CL_Screen.cpp"
+	"src/client/CL_UI.cpp"
 	
 	"api/R_Public.h"
 	"src/rend/R_Local.h"
