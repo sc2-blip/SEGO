@@ -14,6 +14,7 @@
 // Disclaimer: This is the only file
 // in the entire code base created
 // with generative AI tools. (Claude)
+// (Mostly the MSVC and POSIX specific stuff at the bottom)
 
 static int s_ansiEnabled;
 
@@ -22,7 +23,7 @@ int S_AnsiEnabled( void )
 	return s_ansiEnabled;
 }
 
-// FS_GetExeDir
+// S_GetExeDir
 // asks the OS where our executable lives, strips the filename, keeps the directory
 void S_GetExeDir( char *out, size_t outSize )
 {

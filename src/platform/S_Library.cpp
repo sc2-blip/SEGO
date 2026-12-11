@@ -30,7 +30,7 @@ void *S_LoadLibrary( const char *name )
     int len = snprintf( path, sizeof( path ), "%s/%s%s", exeDir, name, LIB_EXT );
     if ( len < 0 || len >= (int)sizeof( path ) ) 
     {
-        Com_Printf( LIB_LOG "lib path too long:\n" LIB_LOG "%s", path );
+        Com_Printf( LIB_LOG "lib path too long:\n" LIB_LOG "%s\n", path );
         return NULL;
     }
 

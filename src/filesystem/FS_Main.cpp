@@ -4,7 +4,6 @@
 #include <windows.h>
 #elif defined(__APPLE__)
 #include <unistd.h>
-#include <mach-o/dyld.h>
 #include <dirent.h>
 #else
 #include <unistd.h>
