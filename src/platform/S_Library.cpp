@@ -35,6 +35,10 @@ void *S_GetProcAddress( void *lib, const char *symbol )
 {
     // NULL lib: return NULL
     // Win32: GetProcAddress; POSIX: dlsym
+    if ( !lib )
+    {
+        return NULL;
+    }
 
     return NULL;
 }

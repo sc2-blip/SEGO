@@ -13,7 +13,6 @@
 
 #define FS_LOG "^3[FS]^7 "
 
-#define MAX_OSPATH			256
 #define MAX_SEARCH_PATHS	8
 
 struct fsSearchPath_t
@@ -225,50 +224,6 @@ static void Cmd_ReadTest( void )
 }
 
 // ---- init / shutdown ----
-
-// FS_GetExeDir
-// asks the OS where our executable lives, strips the filename, keeps the directory
-static void FS_GetExeDir( char *out, size_t outSize )
-{
-	char path[MAX_OSPATH];
-
-#ifdef _WIN32
-	GetModuleFileNameA( NULL, path, sizeof( path ) );
-#elif defined(__APPLE__)
-	uint32_t bufSize = sizeof( path );
-	if ( _NSGetExecutablePath( path, &bufSize ) != 0 )
-	{
-		out[0] = '\0';
-		return;
-	}
-#else
-	ssize_t len = readlink( "/proc/self/exe", path, sizeof( path ) - 1 );
-	if ( len <= 0 )
-	{
-		out[0] = '\0';
-		return;
-	}
-	path[len] = '\0';
-#endif
-
-	// walk backward to the last slash and cut there
-	char *last = strrchr( path, '/' );
-	char *lastBS = strrchr( path, '\\' );
-	if ( lastBS > last )
-		last = lastBS;
-
-	if ( last )
-	{
-		*last = '\0';
-		S_strncpyz( out, path, outSize );
-	}
-	else
-	{
-		out[0] = '\0';
-	}
-}
-
-
 void FS_Init( void )
 {
 	char exeDir[MAX_OSPATH];
@@ -276,7 +231,7 @@ void FS_Init( void )
 
 	fs_numSearchPaths = 0;
 
-	FS_GetExeDir( exeDir, sizeof( exeDir ) );
+	S_GetExeDir( exeDir, sizeof( exeDir ) );
 
 	if ( exeDir[0] )
 	{

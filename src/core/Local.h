@@ -14,12 +14,15 @@
 #define MAX_CMD_LINE	1024
 #define MAX_CMDS		64
 
+#define MAX_OSPATH			256
+
 // System
 void	            S_InitSignals( void );
 int		            S_SignalCaught( void );
 void               *S_LoadLibrary( const char *name );
 void               *S_GetProcAddress( void *lib, const char *symbol );
 void	            S_UnloadLibrary( void *lib );
+void                S_GetExeDir( char *out, size_t outSize );
 
 // Memory
 void                S_MemInit( void );

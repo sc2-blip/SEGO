@@ -4,6 +4,7 @@
 #include <windows.h>
 #elif defined(__APPLE__)
 #include <unistd.h>
+#include <mach-o/dyld.h>
 #else
 #include <unistd.h>
 #endif
@@ -19,6 +20,48 @@ static int s_ansiEnabled;
 int S_AnsiEnabled( void )
 {
 	return s_ansiEnabled;
+}
+
+// FS_GetExeDir
+// asks the OS where our executable lives, strips the filename, keeps the directory
+void S_GetExeDir( char *out, size_t outSize )
+{
+	char path[MAX_OSPATH];
+
+#ifdef _WIN32
+	GetModuleFileNameA( NULL, path, sizeof( path ) );
+#elif defined(__APPLE__)
+	uint32_t bufSize = sizeof( path );
+	if ( _NSGetExecutablePath( path, &bufSize ) != 0 )
+	{
+		out[0] = '\0';
+		return;
+	}
+#else
+	ssize_t len = readlink( "/proc/self/exe", path, sizeof( path ) - 1 );
+	if ( len <= 0 )
+	{
+		out[0] = '\0';
+		return;
+	}
+	path[len] = '\0';
+#endif
+
+	// walk backward to the last slash and cut there
+	char *last = strrchr( path, '/' );
+	char *lastBS = strrchr( path, '\\' );
+	if ( lastBS > last )
+		last = lastBS;
+
+	if ( last )
+	{
+		*last = '\0';
+		S_strncpyz( out, path, outSize );
+	}
+	else
+	{
+		out[0] = '\0';
+	}
 }
 
 // ============================================================
