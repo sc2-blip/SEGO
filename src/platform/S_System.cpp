@@ -212,6 +212,7 @@ void S_SystemInit( void )
 	SetConsoleTitleA( title );
 
 	Cmd_Create( "systeminfo", S_PrintSystemInfo );
+	Cmd_Create( "systeminfo", S_PrintSystemInfo );
 	S_PrintSystemInfo();
 }
 
@@ -248,7 +249,7 @@ static void S_PrintSystemInfo( void )
 		cpuName[0] = '\0';
 	}
 
-	Com_Printf( SYS_LOG "CPU: %s\n", 
+	Com_Printf( SYS_LOG "CPU:  %s\n", 
 		cpuName[0] ? cpuName : "unknown" );
 
 	// Apple Silicon has no fixed clock
@@ -393,6 +394,7 @@ void S_SystemInit( void )
 	fflush( stdout );
 
 	Cmd_Create( "systeminfo", S_PrintSystemInfo );
+	Cmd_Create( "sysinfo", S_PrintSystemInfo );
 	S_PrintSystemInfo();
 }
 
