@@ -39,7 +39,7 @@ void Com_Init( int argc, char **argv )
 
 	Com_StartupArgs( argc, argv );
 
-	Com_Printf( "^gSEGO initialized^7\n" );
+	Com_Printf( "^2SEGO initialized^7\n^g use \"cmdlist\" for a list of commands\n" );
 }
 
 void Com_Quit( void )

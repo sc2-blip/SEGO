@@ -97,11 +97,11 @@ void Cmd_Create( const char* name, cmdFunction_t func ) {
 
 	cmd_numCommands++; //increment
 
-	Com_Printf( // may want to consider gating this behind a debug/dev mode later 
+	/* Com_Printf( // may want to consider gating this behind a debug/dev mode later 
 		CMD_LOG "command registered: %s (%i)\n",
 		name,
 		cmd_numCommands
-	);
+	); */
 }
 
 void Cmd_Execute( const char* text ) 

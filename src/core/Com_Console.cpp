@@ -28,6 +28,8 @@ static conColor_t con_colors[] = {
 	{ '5',  64, 255, 255 },   // cyan
 	{ '6', 255,  64, 255 },   // magenta
 	{ '7', 200, 200, 195 },   // default (warm off-white)
+	{ '8', 255, 128,   0 },   // orange
+	{ '9', 128, 128, 128 },	  // gray
 	{ 'g', 183, 110, 121 },   // rose gold
 	{ 'd',  40,  40,  38 },   // dark warm gray
 };
