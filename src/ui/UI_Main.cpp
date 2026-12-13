@@ -95,9 +95,15 @@ int UI_ConsumeKey( int key )
 }
 
 // UI Menus
+
+static const byte_t rect_red[4] = { 255, 0, 0, 255 };
 static void UI_TestMenu( void )
 {
 	// widgets go here once they exist
+	const uiFrame_t *frame = UI_Frame();
+	UI_AddPic( UI_Out(), ( frame->width - 600 ) / 2, ( frame->height - 400 ) / 2, 600, 400, ui_state.whiteShader, rect_red );
+	UI_AddRect( UI_Out(), ( frame->width - 600 ) / 2, ( frame->height - 400 ) / 2, 600, 400, rect_red );
+	UI_AddText( UI_Out(), ( frame->width - 600 ) / 2, ( frame->height - 400 ) / 2, 32, 0, "fejiewfjifewijfewijfwejhfuowehfuewhu0feh0fehin0fhun0qeiphnfpbinqebhipfnuqehipnfinphqebnuofqebuhofihnpeqnfboqeuofhipqenufugh	eijpflbkveqaghipfhlbuqegohqfipabjugoeqhifpebuqihaefoeahbuofeauhobg", rect_red );
 }
 
 // End UI Core

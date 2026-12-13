@@ -2,7 +2,6 @@
 #include "Local.h"
 
 // Safe string copy
-
 void S_strncpyz( char *dest, const char *src, size_t size ) 
 { 
 	if ( !size ) return;
@@ -11,10 +10,22 @@ void S_strncpyz( char *dest, const char *src, size_t size )
 	dest[size - 1] = '\0';
 }
 
+// String Concat
+void S_strcat( char *dest, size_t size, const char* src )
+{
+	int end = strlen( dest );
+
+	if ( end >= size )
+	{
+		Com_Error("^1FATAL: S_strcat experienced overflow, check dest input\n");
+	}
+
+	S_strncpyz( dest + 1, src, size - end );
+}
+
 // Safe string compare (case-insensitive, no length limit)
 // S_stricmp returns 0 when the strings *match*
 // so !S_stricmp ( a , b ) reads as *no difference* between a & b
-
 int S_stricmp( const char *s1, const char *s2 )
 {
 	/*if ( !s1 || !s2 ) {

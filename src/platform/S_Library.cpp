@@ -42,6 +42,7 @@ void *S_LoadLibrary( const char *name )
 		return NULL;
     }
 
+    Com_Printf( LIB_LOG "loaded %s\n", path );
     return (void *)library;
 #else
     void *library = dlopen( path, RTLD_NOW | RTLD_LOCAL );
@@ -51,6 +52,7 @@ void *S_LoadLibrary( const char *name )
         return NULL;
     }
 
+    Com_Printf( LIB_LOG "loaded %s\n", path );
     return library;
 #endif
 }

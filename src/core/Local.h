@@ -35,6 +35,7 @@ void               *S_ReAlloc( void *ptr, size_t size );
 // Client
 void                CL_InitUI( void );
 void                CL_ShutdownUI( void );
+void                CL_UIRegisterCommands( void );
 
 // Console
 [[noreturn]] void	Com_Error( const char *fmt, ... );

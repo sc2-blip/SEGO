@@ -34,6 +34,7 @@ void Com_Init( int argc, char **argv )
 	Snd_Init();
 	Snd_DecodeInit();
 
+	CL_UIRegisterCommands();
 	CL_InitUI();
 
 	Com_StartupArgs( argc, argv );
