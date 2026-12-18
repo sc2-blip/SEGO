@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(engine
 	"src/core/Com_Console.cpp"
 	"src/core/Cmd_System.cpp"
+	"src/core/Cmd_Buffer.cpp"
 	"src/core/CVar_System.cpp"
 	"src/core/Common.cpp"
 	"src/core/Shared.cpp"

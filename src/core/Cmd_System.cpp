@@ -75,6 +75,7 @@ void Cmd_TokenizeString( const char* text )
 			{
 				out[len++] = *in;
 			}
+			
 			in++;
 		}
 

@@ -12,6 +12,7 @@
 
 #define MAX_CMD_ARGS	16
 #define MAX_CMD_LINE	1024
+#define MAX_CMD_BUFFER  16384
 #define MAX_CMDS		64
 
 #define MAX_OSPATH			256
