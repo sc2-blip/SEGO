@@ -20,7 +20,7 @@ void S_strcat( char *dest, size_t size, const char* src )
 		Com_Error("^1FATAL: S_strcat experienced overflow, check dest input\n");
 	}
 
-	S_strncpyz( dest + 1, src, size - end );
+	S_strncpyz( dest + end, src, size - end );
 }
 
 // Safe string compare (case-insensitive, no length limit)

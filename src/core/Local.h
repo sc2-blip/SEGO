@@ -5,6 +5,7 @@
 #include <cstring>
 #include <cassert>
 #include <cctype>
+#include <cstdint>
 
 #include "SG_Shared.h"
 
@@ -88,6 +89,10 @@ void		        S_InitConsoleAnsi( void );
 // Math helper functions
 int		            Com_HexDigit( char c );
 bool	            Com_ParseHexColor( const char *hex, byte_t *r, byte_t *g, byte_t *b );
+uint32_t			Com_Rand( uint32_t *seed );
+int					Com_RandInt( uint32_t *seed, int min, int max );
+float				Com_RandFloat( uint32_t *seed, float min, float max );
+
 
 // Audio
 int			        Snd_RegisterSound( const char *name );
