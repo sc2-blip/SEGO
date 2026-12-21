@@ -5,7 +5,7 @@
 static size_t	s_memBytesAllocated;
 static int		s_memAllocCount;
 
-struct S_MemHeader 
+struct alignas( 16 ) S_MemHeader 
 {
 	size_t size;
 };
