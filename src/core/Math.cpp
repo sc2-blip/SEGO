@@ -30,6 +30,10 @@ bool Com_ParseHexColor( const char *hex, byte_t *r, byte_t *g, byte_t *b )
 
 // Random Number "Generation" Functions
 
+// Global com_seed for rand calls that don't GAF about a seed...
+// Gets set in Common.cpp -> Com_Init() at runtime
+uint32_t	com_seed;
+
 uint32_t Com_Rand( uint32_t *seed )
 { // PCG random: every bit usable
 	uint32_t x = *seed;
@@ -58,13 +62,10 @@ int Com_RandInt( uint32_t *seed, int min, int max )
 
 float Com_RandFloat( uint32_t *seed, float min, float max )
 { // Returns min <= x <= max; 0 to 1 never returns just 1
-	// drop the low 8 bits of a Com_Rand
 	float x = (float)( Com_Rand( seed ) >> 8 );
 
-	// divide by 16777216.0f (2^24), now it is 0 to just under 1 
 	x /= 16777216.0f;
 
-	// scale by ( max - min ), then add min
 	x *= ( max - min );
 	x += min;
 

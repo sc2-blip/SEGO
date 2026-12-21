@@ -1,3 +1,5 @@
+#include <ctime>
+
 #include "Local.h"
 
 void Com_Frame( void )
@@ -20,6 +22,9 @@ void Com_Init( int argc, char **argv )
 	S_InitSignals();
 	S_InitConsoleAnsi();
 
+	com_seed = (uint32_t)time( NULL );
+	Com_Printf( "^3[SEED]^7 %u\n", com_seed );
+	Com_Rand( &com_seed );
 
 	S_MemInit();
 	Cmd_Init();
