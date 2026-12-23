@@ -81,6 +81,26 @@ static int Com_Rgb256( byte_t r, byte_t g, byte_t b )
 }
 #endif
 
+static char *Com_AppendColor( char *out, const char *end, byte_t r, byte_t g, byte_t b)
+{
+	int space = (int)( end - out );
+	const char *format = "\033[38;2;%d;%d;%dm";
+	int len;
+
+#ifdef __APPLE__
+	len = snprintf( out, space, "\033[38;5;%dm", Com_Rgb256( r, g, b ) );
+#else
+	len = snprintf( out, space, "\033[38;2;%d;%d;%dm", r, g, b );
+#endif
+
+	if ( len >= space )
+	{
+		return out;
+	}
+
+	return out + len;
+}
+
 static conColor_t *Com_ColorForCode( char code )
 {
 	for ( int i = 0; i < con_numColors; i++ )
@@ -102,6 +122,9 @@ void Com_Printf( const char* fmt, ... )
 	const char		*p;
 	char			*out;
 
+	// pointer to last byte of the buffer
+	const char		*end = colored + sizeof( colored ) - 1;
+
 	va_start( argptr, fmt );
 	vsnprintf( msg, sizeof( msg ), fmt, argptr );
 	va_end( argptr );
@@ -115,7 +138,7 @@ void Com_Printf( const char* fmt, ... )
 	p = msg;
 	out = colored;
 
-	while ( *p )
+	while ( *p && out < end )
 	{
 		if ( *p == '^'  && *( p + 1 ) ) 
 		{
@@ -126,23 +149,21 @@ void Com_Printf( const char* fmt, ... )
 
 				if ( Com_ParseHexColor( p + 2, &r, &g, &b ) )
 				{
-					//out += sprintf( out, "\033[38;2;%d;%d;%dm", r, g, b );
-					#ifdef __APPLE__
-						out += sprintf( out, "\033[38;5;%dm", Com_Rgb256( r, g, b ) );
-					#else
-						out += sprintf( out, "\033[38;2;%d;%d;%dm", r, g, b );
-					#endif
-					
+					out = Com_AppendColor( out, end, r, g, b );
 					p += 8;
 
 					continue;
 				}
-
-				*out++ = *p++; // parse failed, fall through to literal copy
 			}
 			else if ( *( p + 1 ) == 'r' )
 			{ // Reset code ^r (goes back to white)
-				out += sprintf( out, "\033[0m" );
+				int space = int( end - out );
+				int len = snprintf( out, space, "\033[0m" );
+				if ( len < space )
+				{
+					out += len;
+				}
+
 				p += 2;
 
 				continue;
@@ -158,20 +179,13 @@ void Com_Printf( const char* fmt, ... )
 			{
 				conColor_t *c = Com_ColorForCode( *( p + 1 ) );
 
-				if ( c)
+				if ( c )
 				{
-					//out += sprintf( out, "\033[38;2;%d;%d;%dm", c->r, c->g, c->b );
-					#ifdef __APPLE__
-						out += sprintf( out, "\033[38;5;%dm", Com_Rgb256( c->r, c->g, c->b ) );
-					#else
-						out += sprintf( out, "\033[38;2;%d;%d;%dm", c->r, c->g, c->b );
-					#endif
+					out = Com_AppendColor( out, end, c->r, c->g, c->b );
 					p += 2;
 
 					continue;
 				}
-
-				*out++ = *p++;
 			}
 		}
 

@@ -37,12 +37,6 @@ static int S_ToLower( int c )
 // Case insensitive, 0 means a match. Negative result means s1 comes first
 int S_stricmp( const char *s1, const char *s2 )
 {
-	// loop forever:
-	//	read one character from each string as unsigned char, lower both
-	//	if they differ, return the first minus the second
-	//	if the first is 0, both strings ended, return 0
-	//	move both pointers forward
-
 	for ( ;; )
 	{
 		int c1 = S_ToLower( (unsigned char)* s1 );
