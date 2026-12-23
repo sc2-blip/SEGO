@@ -24,6 +24,32 @@ static int				fs_numSearchPaths;
 
 // ---- internal helpers ----
 
+static bool FS_PathIsSafe( const char* virtualPath )
+{
+	if ( !virtualPath || !*virtualPath || *virtualPath == '/' )
+	{
+		return false;
+	}
+
+	for ( const char *p = virtualPath; *p != '\0'; ++p )
+	{
+		if ( *p == '\\' || *p == ':' )
+		{
+			return false;
+		}
+
+		if ( p == virtualPath || p[-1]== '/' )
+		{
+			if ( p[0] == '.' && p[1] == '.' && ( p[2] == '/' || p[2] == '\0') )
+			{
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
+
 // FS_BuildOSPath
 // glues a search path and a virtual path into a real OS path
 // example: base="base" virtual="textures/gold.tga"

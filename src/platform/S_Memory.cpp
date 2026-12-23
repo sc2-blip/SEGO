@@ -35,15 +35,15 @@ void* S_Malloc( size_t size )
 { // allocate memory
 	S_MemHeader *header = ( S_MemHeader* )malloc( sizeof( S_MemHeader ) + size );
 
+	if ( !S_SizeIsValid( size ) )
+	{
+		Com_Error( MEM_LOG "S_Malloc: failed on allocation of %zu bytes, too big", size );
+	}
+
 	if ( !header )
 	{
 		// we have a big problem
 		Com_Error( MEM_LOG "S_Malloc: failed on allocation of %zu bytes", size );
-	}
-
-	if ( !S_SizeIsValid( size ) )
-	{
-		Com_Error( MEM_LOG "S_Malloc: failed on allocation of %zu bytes, too big", size );
 	}
 
 	header->size = size; // store size in the header

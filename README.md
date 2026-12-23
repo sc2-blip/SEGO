@@ -1,9 +1,18 @@
-never finishing this 🤪 (OG description, never removing this part)
+SEGO is my personal video game engine prototype.
 
-this is my engine prototype/experiment thingy just to keep me busy until I start a formal education
+This is version 1. Version 2 will consist of a more modern C++ core,
+and a more original fundamental architecture, but still retaining the
+things I like about the idTech series of engines + it's lineage.
 
-i accept issues, feedback, PRs or whatever but i doubt anyone looks at this and it's on github just so I can work on it from multiple devices
+To be capable of both 2D and 3D rendering,
+it's largely designed in similarity to idTech 3 in study,
+as a homage to that engine containing several of my most
+favorite video games ever, as they ultimately shaped
+what I believe in when it comes to software engineering.
 
-not for production use and is 100% hobbyist work
+**This repository contains no id Software code.**
 
-code is not AI written (excluding S_System.cpp) but I ask AI many of the harder questions as I'm still overall pretty new to C(++)
+I accept feedback, issues, PR's, whatever.
+
+No code in this repository is AI written (excluding S_System.cpp *for now*), however, I should be clear & upfront that I am asking Claude Opus 5.6 the harder questions, as I am still relatively new to C(++). 
+
