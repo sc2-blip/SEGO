@@ -10,6 +10,16 @@ struct alignas( 16 ) S_MemHeader
 	size_t size;
 };
 
+static bool S_SizeIsValid( size_t size )
+{
+	if ( sizeof( S_MemHeader ) > SIZE_MAX - size )
+	{
+		return false;
+	}
+	
+	return true;
+}
+
 void S_MemInit( void )
 { // init memory
 	s_memBytesAllocated = 0;
@@ -31,6 +41,11 @@ void* S_Malloc( size_t size )
 		Com_Error( MEM_LOG "S_Malloc: failed on allocation of %zu bytes", size );
 	}
 
+	if ( !S_SizeIsValid( size ) )
+	{
+		Com_Error( MEM_LOG "S_Malloc: failed on allocation of %zu bytes, too big", size );
+	}
+
 	header->size = size; // store size in the header
 
 	s_memBytesAllocated += size; // add and increment
@@ -50,6 +65,11 @@ void* S_ReAlloc( void *ptr, size_t newSize )
 	{
 		S_Free( ptr );
 		return NULL;
+	}
+
+	if ( !S_SizeIsValid( newSize ) )
+	{
+		Com_Error( MEM_LOG "S_ReAlloc: failed on allocation of %zu bytes, too big", newSize );
 	}
 
 	// go back to header

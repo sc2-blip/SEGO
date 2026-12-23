@@ -84,7 +84,6 @@ static int Com_Rgb256( byte_t r, byte_t g, byte_t b )
 static char *Com_AppendColor( char *out, const char *end, byte_t r, byte_t g, byte_t b)
 {
 	int space = (int)( end - out );
-	const char *format = "\033[38;2;%d;%d;%dm";
 	int len;
 
 #ifdef __APPLE__
