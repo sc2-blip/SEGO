@@ -2,7 +2,7 @@
 #include "Local.h"
 
 // Safe string copy
-void S_strncpyz( char *dest, const char *src, size_t size ) 
+void S_StringCopyTrunc( char *dest, const char *src, size_t size ) 
 { 
 	if ( !size ) return;
 
@@ -11,16 +11,16 @@ void S_strncpyz( char *dest, const char *src, size_t size )
 }
 
 // String Concat
-void S_strcat( char *dest, size_t size, const char* src )
+void S_StringConcat( char *dest, size_t size, const char* src )
 {
 	int end = strlen( dest );
 
 	if ( end >= size )
 	{
-		Com_Error("^1FATAL: S_strcat experienced overflow, check dest input\n");
+		Com_Error("^1FATAL: S_StringConcat experienced overflow, check dest input\n");
 	}
 
-	S_strncpyz( dest + end, src, size - end );
+	S_StringCopyTrunc( dest + end, src, size - end );
 }
 
 static int S_ToLower( int c )
@@ -35,7 +35,8 @@ static int S_ToLower( int c )
 
 // Safe string compare
 // Case insensitive, 0 means a match. Negative result means s1 comes first
-int S_stricmp( const char *s1, const char *s2 )
+// Soon: S_StringCompareExact = case sensitive.
+int S_StringCompare( const char *s1, const char *s2 )
 {
 	for ( ;; )
 	{

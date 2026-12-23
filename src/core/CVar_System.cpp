@@ -21,7 +21,7 @@ cvar_t *Cvar_Find( const char *name )
 {
 	for ( int i = 0; i < cvar_numVars; i++ )
 	{
-		if ( !S_stricmp( cvar_vars[i].name, name ) )
+		if ( !S_StringCompare( cvar_vars[i].name, name ) )
 		{
 			return &cvar_vars[i];
 		}
@@ -46,9 +46,9 @@ cvar_t *Cvar_Create( const char *name, const char *value, int flags )
 
 	cv = &cvar_vars[cvar_numVars];
 
-	S_strncpyz( cv->name, name, sizeof( cv->name ) );
-	S_strncpyz( cv->string, value, sizeof( cv->string ) );
-	S_strncpyz( cv->resetString, value, sizeof( cv->resetString ) );
+	S_StringCopyTrunc( cv->name, name, sizeof( cv->name ) );
+	S_StringCopyTrunc( cv->string, value, sizeof( cv->string ) );
+	S_StringCopyTrunc( cv->resetString, value, sizeof( cv->resetString ) );
 	cv->flags = flags;
 
 	Cvar_Update( cv );
@@ -71,7 +71,7 @@ void Cvar_Set( const char *name, const char *value )
 	// TODO: flag checks
 	// if cv->flags & CVAR_ROM warn "read-only cvar" and return
 
-	S_strncpyz( cv->string, value, sizeof( cv->string ) );
+	S_StringCopyTrunc( cv->string, value, sizeof( cv->string ) );
 	Cvar_Update( cv );
 }
 

@@ -80,8 +80,8 @@ int                 FS_FileExists( const char *virtualPath );
 
 // util
 const char         *Com_FormatDuration( float sec );
-void		        S_strncpyz( char *dest, const char *src, size_t size );
-int			        S_stricmp( const char *s1, const char *s2 );
+void		        S_StringCopyTrunc( char *dest, const char *src, size_t size );
+int			        S_StringCompare( const char *s1, const char *s2 );
 void		        S_SystemInit( void );
 int			        S_AnsiEnabled( void );
 void		        S_InitConsoleAnsi( void );

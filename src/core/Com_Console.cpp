@@ -332,7 +332,7 @@ static void Con_HistoryAdd( const char *line )
 		return; // do not store empty lines
 	}
 
-	S_strncpyz( con_history[con_histCount % CON_HISTORY_DEPTH ], line, sizeof( con_history[0] ) );
+	S_StringCopyTrunc( con_history[con_histCount % CON_HISTORY_DEPTH ], line, sizeof( con_history[0] ) );
 	con_histCount++;
 	con_histBrowse = con_histCount; // reset browsing to present
 }
@@ -408,14 +408,14 @@ const char *S_ConsoleInput( void )
 
 			if ( !browsing )
 			{
-				S_strncpyz( con_stash, line, sizeof( con_stash ) );
+				S_StringCopyTrunc( con_stash, line, sizeof( con_stash ) );
 				con_histBrowse = con_histCount;
 				browsing = true;
 			}
 			if ( con_histBrowse > 0 && ( con_histBrowse > con_histCount - CON_HISTORY_DEPTH ) ) 
 			{
 				con_histBrowse--;
-				S_strncpyz( line, con_history[con_histBrowse % CON_HISTORY_DEPTH], sizeof( line ) );
+				S_StringCopyTrunc( line, con_history[con_histBrowse % CON_HISTORY_DEPTH], sizeof( line ) );
 				cursor = strlen( line );
 				Con_RedrawLine( line, cursor );
 			}
@@ -431,14 +431,14 @@ const char *S_ConsoleInput( void )
 
 			if ( con_histBrowse >= con_histCount ) 
 			{
-				S_strncpyz( line, con_stash, sizeof( line ) );
+				S_StringCopyTrunc( line, con_stash, sizeof( line ) );
 				browsing = false;
 				cursor = strlen( line );
 				Con_RedrawLine( line, cursor );
 			}
 			else
 			{
-				S_strncpyz( line, con_history[con_histBrowse % CON_HISTORY_DEPTH], sizeof( line ) );
+				S_StringCopyTrunc( line, con_history[con_histBrowse % CON_HISTORY_DEPTH], sizeof( line ) );
 				cursor = strlen( line );
 				Con_RedrawLine( line, cursor );
 			}
@@ -475,16 +475,16 @@ void Com_StartupArgs( int argc, char **argv )
 		}
 
 		// start the line with the command name (+ removed)
-		S_strncpyz( line, argv[i] + 1, sizeof ( line ) );
+		S_StringCopyTrunc( line, argv[i] + 1, sizeof ( line ) );
 		i++;
 
 		while ( i < argc && argv[i][0] != '+')
 		{
 			len = strlen( line );
 			// rebuild the space the shell ate between +
-			S_strncpyz( line + len, " ", sizeof( line ) - len );
+			S_StringCopyTrunc( line + len, " ", sizeof( line ) - len );
 			len = strlen( line );
-			S_strncpyz( line + len, argv[i], sizeof( line ) - len);
+			S_StringCopyTrunc( line + len, argv[i], sizeof( line ) - len);
 			i++;
 		}
 

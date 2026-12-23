@@ -45,7 +45,7 @@ static void Cmd_PlaySnd( void )
     sndBuffer_t *buf = Snd_GetBuffer( handle );
 
     snd_testDuration = (float)buf->samples / (float)buf->rate;
-    S_strncpyz( snd_testName, Cmd_Argv( 1 ), sizeof( snd_testName ) );
+    S_StringCopyTrunc( snd_testName, Cmd_Argv( 1 ), sizeof( snd_testName ) );
 
     Com_Printf( SND_LOG "%s\n", snd_testName );
     Com_Printf(

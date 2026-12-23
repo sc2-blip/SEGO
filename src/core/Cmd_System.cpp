@@ -89,7 +89,7 @@ void Cmd_Create( const char* name, cmdFunction_t func ) {
 		Com_Error( CMD_LOG "too many commands, count: %i", 
 			cmd_numCommands );
 
-	S_strncpyz( cmd_commands[cmd_numCommands].name, 
+	S_StringCopyTrunc( cmd_commands[cmd_numCommands].name, 
 		name, 
 		sizeof( cmd_commands[cmd_numCommands].name )
 	); 
@@ -114,7 +114,7 @@ void Cmd_Execute( const char* text )
 
 	for ( int i = 0; i < cmd_numCommands; i++ ) // count up to the NUMBER of CMDS and not the capacity (64)
 	{
-		if ( !S_stricmp( cmd_commands[i].name, Cmd_Argv( 0 ) ) ) // if returns 0
+		if ( !S_StringCompare( cmd_commands[i].name, Cmd_Argv( 0 ) ) ) // if returns 0
 		{ 
 			cmd_commands[i].func();
 			return;
@@ -179,13 +179,13 @@ static void Cmd_Exec( void )
 		return;
 	}
 
-	S_strncpyz( filename, Cmd_Argv( 1 ), sizeof( filename ));
+	S_StringCopyTrunc( filename, Cmd_Argv( 1 ), sizeof( filename ));
 
 	// auto append .cfg if not there in string
 	if ( !strstr( filename, "cfg" ) )
 	{
 		len = strlen( filename );
-		S_strncpyz( filename + len, ".cfg", sizeof( filename ) - len );
+		S_StringCopyTrunc( filename + len, ".cfg", sizeof( filename ) - len );
 	}
 
 	/*// build path to cfg relative to engine root

@@ -57,7 +57,7 @@ void S_GetExeDir( char *out, size_t outSize )
 	if ( last )
 	{
 		*last = '\0';
-		S_strncpyz( out, path, outSize );
+		S_StringCopyTrunc( out, path, outSize );
 	}
 	else
 	{
@@ -326,7 +326,7 @@ static void S_ReadProcValue( const char *path, const char *key, char *out, size_
 		while ( *val == ' ' || *val == '\t' )
 			val++;
 
-		S_strncpyz( out, val, outSize );
+		S_StringCopyTrunc( out, val, outSize );
 
 		len = strlen( out );
 		if ( len && out[len - 1] == '\n' )

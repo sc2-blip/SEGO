@@ -35,7 +35,7 @@ static int Snd_FindSound( const char *name )
 
 	for ( int i = s_soundHash[hash]; i != -1; i = s_sounds[i].hashNext )
 	{
-		if ( !S_stricmp( name, s_sounds[i].name ) )
+		if ( !S_StringCompare( name, s_sounds[i].name ) )
 		{
 			return i;
 		}
@@ -66,7 +66,7 @@ int Snd_RegisterSound( const char *name )
 	int handle = s_numSounds;
 	sndBuffer_t *buf = &s_sounds[handle];
 
-	S_strncpyz( buf->name, name, sizeof( buf->name ) );
+	S_StringCopyTrunc( buf->name, name, sizeof( buf->name ) );
 
 	sndPcm_t pcm;
 	if ( Snd_Decode( name, &pcm ) != 0 ) // if the result was anything OTHER than success 

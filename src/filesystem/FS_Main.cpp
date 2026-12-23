@@ -75,7 +75,7 @@ void FS_AddSearchPath( const char *path )
 	    Com_Error( FS_LOG "fs_numSearchPaths %d larger than MAX_SEARCH_PATHS (8)", fs_numSearchPaths );
 	}
 
-	S_strncpyz( fs_searchPaths[fs_numSearchPaths].path, path, sizeof( fs_searchPaths[fs_numSearchPaths].path ) );
+	S_StringCopyTrunc( fs_searchPaths[fs_numSearchPaths].path, path, sizeof( fs_searchPaths[fs_numSearchPaths].path ) );
 	fs_numSearchPaths++;
 
 	Com_Printf( FS_LOG "Added search path: %s\n", path );

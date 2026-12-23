@@ -163,11 +163,11 @@ int Snd_Decode( const char *virtualPath, sndPcm_t *out )
     const char *ext = Snd_FileExtension( virtualPath );
     int result = -1;
 
-    if ( !S_stricmp( ext, "flac" ) )
+    if ( !S_StringCompare( ext, "flac" ) )
         result = Snd_DecodeFLAC( buf, size, out );
-    else if ( !S_stricmp( ext, "wav") )
+    else if ( !S_StringCompare( ext, "wav") )
         result = Snd_DecodeWAV( buf, size, out );
-    else if ( !S_stricmp( ext, "mp3" ) )
+    else if ( !S_StringCompare( ext, "mp3" ) )
         result = Snd_DecodeMP3( buf, size, out );
     else
         Com_Printf( DEC_LOG "Unknown audio format: .%s\n", ext );
