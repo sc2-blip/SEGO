@@ -122,7 +122,7 @@ int Snd_RegisterSound( const char *name )
 // returns NULL if the handle is invalid
 sndBuffer_t *Snd_GetBuffer( int handle )
 {
-	if ( handle >= 0 && handle <= s_numSounds )
+	if ( handle >= 0 && handle < s_numSounds )
 	{
 		return &s_sounds[handle];
 	}
