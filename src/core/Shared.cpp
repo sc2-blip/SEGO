@@ -23,43 +23,44 @@ void S_strcat( char *dest, size_t size, const char* src )
 	S_strncpyz( dest + end, src, size - end );
 }
 
-// Safe string compare (case-insensitive, no length limit)
-// S_stricmp returns 0 when the strings *match*
-// so !S_stricmp ( a , b ) reads as *no difference* between a & b
+static int S_ToLower( int c )
+{
+	if ( c >= 'A' && c <= 'Z' )
+	{
+		c += ( 'a' - 'A' );
+	}
+
+	return c;
+}
+
+// Safe string compare
+// Case insensitive, 0 means a match. Negative result means s1 comes first
 int S_stricmp( const char *s1, const char *s2 )
 {
-	/*if ( !s1 || !s2 ) {
-		return ( s1 == s2 ) ? 0 : ( s1 ? 1 : -1 );
-	}*/ // check for null
+	// loop forever:
+	//	read one character from each string as unsigned char, lower both
+	//	if they differ, return the first minus the second
+	//	if the first is 0, both strings ended, return 0
+	//	move both pointers forward
 
-	// typically locals are declared in the top
-	// but I compiled this in C++17 and not C89
-	int	c1, c2;
-
-	do 
+	for ( ;; )
 	{
-		c1 = *s1++;
-		c2 = *s2++;
+		int c1 = S_ToLower( (unsigned char)* s1 );
+		int c2 = S_ToLower( (unsigned char)* s2 );
 
-		// strictly ascii
-		if ( c1 != c2 ) 
-		{ // to upper 
-			if ( c1 >= 'a' && c1 <= 'z' ) // str 1
-			{
-				c1 -= ( 'a' - 'A' ); // 0x61 - 0x41 = 32 
-			}
-			if ( c2 >= 'a' && c2 <= 'z' ) // str 2 
-			{
-				c2 -= ( 'a' - 'A' );
-			}
-			if ( c1 != c2 ) 
-			{
-				return c1 < c2 ? -1 : 1; // actual to upper of the chars
-			}
+		if ( c1 != c2 )
+		{ // different
+			return c1 - c2;
 		}
-	} while ( c1 ); // cannot be made to stop early or run past the end
 
-	return 0;
+		if ( c1 == '\0' )
+		{ // ended
+			return 0;
+		}
+
+		s1++;
+		s2++;
+	}
 }
 
 const char *Com_FormatDuration( float sec )
