@@ -15,7 +15,7 @@ void S_MemInit( void )
 	s_memBytesAllocated = 0;
 	s_memAllocCount		= 0;
 
-	Com_Printf(MEM_LOG "memory initialized\n" MEM_LOG "s_memBytesAllocated = %zu\n" MEM_LOG "s_memAllocCount = %d\n", 
+	Com_Printf( MEM_LOG "memory initialized\n" MEM_LOG "s_memBytesAllocated = %zu\n" MEM_LOG "s_memAllocCount = %d\n", 
 		s_memBytesAllocated,
 		s_memAllocCount
 	);
