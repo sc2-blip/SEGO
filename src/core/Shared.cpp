@@ -21,16 +21,35 @@ bool S_StringCopyTrunc( char *dest, const char *src, size_t size )
 }
 
 // String Concat
-void S_StringConcat( char *dest, size_t size, const char* src )
+bool S_StringConcat( char *dest, const char *src, size_t size )
 {
-	int end = strlen( dest );
+	size_t end = 0;
+	size_t i = 0;
 
-	if ( end >= size )
+	if ( !dest || !src || size == 0 )
 	{
-		Com_Error("^1FATAL: S_StringConcat experienced overflow, check dest input\n");
+		return false;
 	}
 
-	S_StringCopyTrunc( dest + end, src, size - end );
+	while ( end < size && dest[end] != '\0' )
+	{
+		end++;
+	}
+
+	if ( end == size )
+	{
+		return false;
+	}
+
+	while ( end < size - 1 && src[i] != '\0' )
+	{
+		dest[end] = src[i];
+		end++;
+		i++;
+	}
+
+	dest[end] = '\0';
+	return src[i] == '\0';
 }
 
 static int S_ToLower( int c )
