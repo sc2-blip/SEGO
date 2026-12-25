@@ -2,12 +2,22 @@
 #include "Local.h"
 
 // Safe string copy
-void S_StringCopyTrunc( char *dest, const char *src, size_t size ) 
+bool S_StringCopyTrunc( char *dest, const char *src, size_t size ) 
 { 
-	if ( !size ) return;
+	size_t i;
 
-	strncpy( dest, src, size ); // Eventually we'll have to stop using this
-	dest[size - 1] = '\0';
+	if ( !dest || !src || size == 0 )
+	{
+		return false;
+	}
+
+	for ( i = 0; i < size - 1 && src[i] != '\0'; i++ )
+	{
+		dest[i] = src[i];
+	}
+
+	dest[i] = '\0';
+	return src[i] == '\0';
 }
 
 // String Concat
